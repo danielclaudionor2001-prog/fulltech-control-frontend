@@ -15,6 +15,7 @@ import {
   Search,
   ShieldCheck,
   X,
+  ScanFace,
 } from 'lucide-react';
 import { useAppAuth } from '../auth/useAppAuth';
 
@@ -41,6 +42,7 @@ export default function Layout() {
     'Usuario';
   const avatarUrl = appUser?.imageUrl || clerkUser?.imageUrl || '';
   const adminTabs = [
+    { icon: ScanFace, label: 'Ponto facial', to: '/ponto' },
     { icon: Home, label: 'Inicio', to: '/admin' },
     { icon: Plus, label: 'Nova OS', to: '/admin/create' },
     { icon: MapPin, label: 'Mapa', to: '/admin/map' },
@@ -49,6 +51,7 @@ export default function Layout() {
     { icon: BarChart3, label: 'Relatorios', to: '/admin/reports' },
   ];
   const operationalTabs = [
+    { icon: ScanFace, label: 'Ponto facial', to: '/ponto' },
     { icon: Home, label: 'Inicio', to: '/tech' },
     ...(isSupervisor
       ? [{ icon: Plus, label: 'Nova OS', to: operationalCreatePath }]

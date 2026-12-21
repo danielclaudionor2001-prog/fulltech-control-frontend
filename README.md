@@ -1,5 +1,9 @@
 # Fulltech Control Frontend
 
+## Ponto facial
+
+A rota autenticada `/ponto` está disponível no menu dos perfis existentes. O módulo é piloto e mostra configuração pendente enquanto a API estiver desativada. Captura com prova de presença, aprovação por outro administrador, marcações e histórico dependem da configuração do servidor e validação em aparelhos. Consulte `backend/ponto-facial-piloto` na wiki. A base dos aplicativos Android/iOS das duas marcas fica em `fiscalflow/mobile/`, ainda sem publicação nas lojas.
+
 Antes de comecar novos desenvolvimentos, consulte junto com a IA o repositorio de documentacao chamado `fulltech-control-wiki-code`.
 
 ## Visao geral

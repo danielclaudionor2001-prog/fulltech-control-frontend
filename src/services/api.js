@@ -82,6 +82,14 @@ const toCreatePayload = (formData) => {
 
 export const getCurrentUser = (getToken) => request('/users/me', { getToken });
 
+export const getMyAttendance = (getToken) => request('/attendance/me', { getToken });
+export const getTeamAttendance = (getToken) => request('/attendance/team', { getToken });
+export const startAttendance = (payload, getToken) => request('/attendance/challenges', { method: 'POST', body: JSON.stringify(payload), getToken });
+export const completeAttendance = (challengeId, getToken) => request('/attendance/complete', { method: 'POST', body: JSON.stringify({ challengeId }), getToken });
+export const approveAttendanceFace = (userId, getToken) => request(`/attendance/profiles/${encodeURIComponent(userId)}/approve`, { method: 'POST', body: JSON.stringify({ identityChecked: true }), getToken });
+export const revokeAttendanceFace = (userId, getToken) => request(`/attendance/profiles/${encodeURIComponent(userId)}`, { method: 'DELETE', getToken });
+export const removeMyAttendanceFace = (getToken) => request('/attendance/me/face', { method: 'DELETE', getToken });
+
 export const getUsers = (getToken) => request('/users', { getToken });
 
 export const getAssignableUsers = (getToken) =>

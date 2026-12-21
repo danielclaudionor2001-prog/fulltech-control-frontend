@@ -14,6 +14,7 @@ import SignUpPage from './pages/SignUpPage';
 import TechnicianDashboard from './pages/TechnicianDashboard';
 import OSForm from './pages/OSForm';
 import MapPage from './pages/MapPage';
+import AttendancePage from './pages/AttendancePage';
 import { sendUserActivityLog } from './utils/activityLogSupport';
 
 const APP_BUILD_ID = import.meta.env.VITE_APP_BUILD_ID || 'development';
@@ -182,6 +183,7 @@ function App() {
         <Route path="/" element={<Login />} />
         <Route path="/sign-up/*" element={<SignUpPage />} />
         <Route element={<RequireRole><Layout /></RequireRole>}>
+          <Route path="/ponto" element={<AttendancePage />} />
           <Route
             path="/admin"
             element={(
